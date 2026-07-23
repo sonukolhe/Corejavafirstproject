@@ -1,0 +1,18 @@
+package mocktestscenario;
+
+public class Test {
+	//void Test() {
+	void m1() {
+		System.out.println("london");
+
+	}
+
+	Test() {
+		System.out.println("Americ");
+	}
+
+	public static void main(String[] args) {
+		Test t = new Test();
+	}
+}
+// output : America

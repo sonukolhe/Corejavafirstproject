@@ -1,0 +1,33 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class Country {
+	public Map<String ,List<String>>addcountry(){
+	List<String> maharashtra =new ArrayList<String>	();
+	maharashtra.add("pune");
+	maharashtra.add("jalna");
+	maharashtra.add("mumbai");
+	List<String>gujarat=new ArrayList<String>();
+	gujarat.add("surat");
+	gujarat.add("vapi");
+	gujarat.add("gandhinagar");
+	// india : map
+	// k-v
+	
+Map <String,List<String>>	 india =new HashMap<String,List<String>>();
+india.put("MAHARASHTRA", maharashtra);
+india.put("GUJRAT", gujarat);
+return india;		
+		
+	}
+	public static void main(String[] args) {
+	Country c=new Country();
+	Map<String,List<String>> india =c.addcountry();
+	System.out.println(india);
+		
+	}
+	
+
+}

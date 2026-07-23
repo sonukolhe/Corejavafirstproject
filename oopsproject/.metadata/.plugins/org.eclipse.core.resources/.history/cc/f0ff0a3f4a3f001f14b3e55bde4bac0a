@@ -1,0 +1,56 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class world {
+	public Map <String ,Map<String,List<String>>> addcountry(){
+		List<String> maharashtra =new ArrayList<String>();
+		maharashtra.add("pune");
+		maharashtra.add("mumbai");
+		maharashtra.add("jalna");
+		List<String> gujrat =new ArrayList<String>();
+		gujrat.add("surat");
+		gujrat.add("vapi");
+		gujrat.add("gandhinagr");
+		// india :map
+		// k-v	Map<String ,List<String>> india =new Hashmap<String,List<String>>
+	Map <String , List<String>>india=new HashMap<String,List<String>>();
+	india.put("Maharashtra", maharashtra);
+	india.put("Gujrat", gujrat);
+	
+	List<String> Arizona =new ArrayList<String>();
+	Arizona.add("phoenix");
+	Arizona.add(" mesa");
+	Arizona.add("Tucson");
+	
+	List<String> Alaska=new ArrayList<String>();
+	Alaska.add("gakona");
+	Alaska.add("kenai");
+	Alaska.add("Wasilla");
+	
+	Map<String,List<String>> USA =new HashMap<String,List<String>>();
+	USA.put("ARIZONA", Arizona);
+	USA.put("Alaska", Alaska);
+	
+	
+	
+	Map<String,Map<String ,List<String>>> world =new HashMap<String,Map<String,List<String>>>();
+	world.put("INDIA", india);
+	world.put("Usa", USA);
+	return world;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	}
+
+}

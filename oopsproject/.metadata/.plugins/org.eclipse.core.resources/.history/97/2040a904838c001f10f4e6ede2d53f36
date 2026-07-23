@@ -1,0 +1,32 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Maharashtra {
+	
+	public List<List<String>> adddistrict(){
+		
+		List<String> pune =new ArrayList<String>();
+		pune.add("akurdi");
+		pune.add("pcmc");
+		pune.add("shivajinagr");
+		
+		
+		List<String> jalna=new ArrayList<String>();
+		jalna.add("gurupimpr");
+		jalna.add("hivardi");
+		jalna.add("viregao");
+		
+		
+		List<List<String>> maharashtra=new ArrayList<List<String>>();
+		maharashtra.add(pune);
+		maharashtra.add(jalna);
+
+		return maharashtra;
+		
+		
+		
+		
+		
+	}
+
+}

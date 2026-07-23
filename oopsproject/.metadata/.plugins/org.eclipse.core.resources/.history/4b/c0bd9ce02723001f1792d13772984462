@@ -1,0 +1,157 @@
+package com.exponent.bankaplication.serviceimpl;
+import com.exponent.bankappliaction.service.*;
+import com.exponent.bankapplication.model.Account;
+
+import java.util.Scanner;
+import java.util.jar.Attributes.Name;
+public class Hdfc implements RBI {
+	Scanner s=new Scanner (System.in);
+	Account ac=new Account();
+	
+	private int getAccountnumber() {
+		System.out.println("enter your account no");
+		int accno=s.nextInt();
+		if(accno>5555&&accno<55555) {
+			System.out.println("valid account no");
+			return accno;
+		}	else {
+			System.out.println("invalid account no plese try again");
+		return	getAccountnumber();
+		}
+  
+	}
+	private String getname() {
+		System.out.println("enter your name");
+		String name=s.next();
+		char c=name.charAt(0);
+		if (c> 65 && c<90 && name.length()==9 && name.startsWith(name)) {
+			System.out.println("valid name");
+			return name;
+		}else {
+			System.out.println("invalid name");
+			return getname();
+		}
+	}
+	//private String getadharcardno() {
+		
+		 
+	
+ 
+		
+		
+	
+
+	@Override
+	public void registerAccontdetails() {
+		//System.out.println("enter your Accountno");
+		//int accno=s.nextInt();
+		ac.setAccountno(getAccountnumber());
+		//System.out.println("enter your name");
+		//String name=s.next();
+		ac.setName(getname());
+		System.out.println("enter your Adharcard no");
+		String adharno=s.next();
+		ac.setAdharcardno(adharno);
+	System.out.println("enter your pancard no");
+	String panno=s.next();
+	ac.setPanno(panno);
+	System.out.println("enter your contact no");
+	long contactno=s.nextLong();
+	ac.setContactno(contactno);
+
+	System.out.println("enter your  account balance ");
+	double accountbalance=s.nextDouble();
+	ac.setAccountbalance(accountbalance);
+	System.out.println("*******Account registration Success*******");
+	}
+
+	@Override
+	public void showAccountdetails() {
+		System.out.println("enter your Acccount no");
+		int enteredAccountno=s.nextInt();
+		if(ac.getAccountno()==enteredAccountno) {
+			System.out.println(ac);
+		}else {
+			System.out.println("Account doesnt exit");
+	
+		}
+	
+		
+	}
+
+	@Override
+	public void showAccountbalance() {
+		System.out.println("enter your accouantno");
+		int enteredAccountno=s.nextInt(); 
+
+	if(ac.getAccountno()==enteredAccountno) {
+		System.out.println("currentAccountbalanceis"+ac.getAccounbalance());
+	}else {
+		System.out.println("account doesnt exit");
+	}
+		
+		
+	}
+
+	@Override
+	public void withdrawmoney() {
+		System.out.println("enter your amount you want to withdraw");
+		double withdrawamount=s.nextDouble();
+		double currentbalance=s.nextDouble();
+		double newbalance=currentbalance-withdrawamount;
+		ac.setAccountbalance(newbalance);
+		System.out.println("amount with draw sucess");
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	}
+
+	@Override
+	public void depositmoney() {
+	System.out.println("how much amount you want to deposit");	}
+	double newamount=s.nextDouble();
+	double newbalance=ac.getAccounbalance()+newamount;
+	
+
+		
+		
+		
+		
+	
+		
+		
+	
+
+	@Override
+	public void updateaccountdetails() {
+		System.out.println("enter your account no");
+		int acno=s.nextInt();
+	System.out.println("enter your choice you want to update:");
+	int ch =s.nextInt();
+	switch (ch) {
+	case 1:
+		System.out.println("*******update name*******");
+		System.out.println("enter your current registed name:");
+		String name=s.next();
+		System.out.println("enter name you want to update :");
+		String newname=s.next();
+		System.out.println("your updated name is :"+newname);
+		ac.setName(newname);
+		break;
+	case 2:
+		System.out.println("enter your accoutno you want to update");
+		int newaccno=s.nextInt();
+		ac.setAccountno(newaccno);
+		}
+		
+		
+	}
+
+}

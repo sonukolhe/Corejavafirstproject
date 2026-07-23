@@ -1,0 +1,15 @@
+package jdbc;
+
+public class Createtable {
+	public static void main(String[] args) {
+		try {
+			// step 1: load driver class
+			Class.forName("com.mysql.jdbc.Driver");
+			// step 2:create
+			
+			
+		} catch (Exception e) {
+		}
+	}
+
+}

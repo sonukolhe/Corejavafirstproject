@@ -1,0 +1,73 @@
+package com.usermanagement.service;
+
+
+import java.util.Scanner;
+
+import com.exponent.model.User;
+import com.exponent.userserviceimpl.Userservice;
+
+public class UserserviceIMPL implements Userservice{
+	User U=new User();
+	public User u[]=new User[5];
+
+	@Override
+	public void adduser() {
+		Scanner s=new Scanner(System.in);
+		System.out.println("How many user you want to add:-");
+		int us=s.nextInt();
+		for(int i=0; i<us; i++) {
+			User user=new User();
+			System.out.println("Enter the uid:-");
+			user.setUid(s.nextInt());
+			System.out.println("Enter the name:-");
+			user.setUname(s.next());
+			System.out.println("Enter the adress:-");
+			user.setAdress(s.next());
+			System.out.println("Enter the mobile no:-");
+			user.setUsermobileno(s.nextLong());
+			System.out.println("Enter the salary:-");
+			user.setUsalary(s.nextDouble());
+			u[i]=user;
+		}
+		
+		
+		
+	}
+
+	@Override
+	public void Displayuser() {
+System.out.println("****All Data****");	
+for (User us:u) {
+	if (us!=null) {
+		System.out.println("Userid:-"+us.getUid());
+		System.out.println("Username:-"+us.getUname());
+		System.out.println("User address"+us.getAdress());
+		System.out.println("Usrmobileno:-"+us.getUsermobileno());
+		System.out.println("Usersalary:-"+us.getUsalary());
+	}
+}
+	}
+
+	@Override
+	public void Updateuser() {
+		//for(User user:u) {	
+		Scanner s=new Scanner(System.in);
+		System.out.println("Enter your new name");
+		U.setUname(s.next());
+		
+		}	
+			
+		}
+	
+		
+		
+	
+		
+	
+
+	@Override
+	public void deleteUser() {
+		
+	}
+
+}

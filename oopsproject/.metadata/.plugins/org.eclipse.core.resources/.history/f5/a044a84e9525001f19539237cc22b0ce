@@ -1,0 +1,285 @@
+
+package com.exponent.bankaplication.serviceimpl;
+
+import com.exponent.bankappliaction.service.*;
+import com.exponent.bankapplication.model.Account;
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+import java.util.jar.Attributes.Name;
+
+public class Hdfc implements RBI {
+	Scanner s = new Scanner(System.in);
+	Account ac = new Account();
+
+	private int getAccountnumber() {
+		System.out.println("enter your account no");
+		//Scanner sc=new Scanner(System.in);
+		int acno=0;
+	try {
+	acno=s.nextInt();	
+	} catch (InputMismatchException e) {
+		System.out.println("invalid input please try with integerno:");
+		s.next();
+		return getAccountnumber();
+	}
+		//int accno = s.nextInt();
+		if (acno > 5555 && acno < 55555) {
+			System.out.println("valid account no");
+			return acno;
+		} else {
+			System.out.println("invalid account no plese try again");
+			return getAccountnumber();
+		}
+
+	}
+
+	private String getname() {
+		System.out.println("enter your name");
+		String name = s.next();
+		char c = name.charAt(0);
+		if (c > 65 && c < 90 && name.length() == 9 && name.startsWith("S")) {
+			System.out.println("valid name");
+			return name;
+		} else {
+			System.out.println("invalid name");
+			return getname();
+		}
+	}
+
+	private String getadharcardno() {
+		System.out.println("enter your aadharcard no");
+		String adharno = s.next();
+		if (adharno.length() == 10 && adharno.startsWith("4444")) {
+
+			System.out.println("valid adharcard no");
+			return adharno;
+
+		} else {
+			System.out.println("invalid adharno");
+			return getadharcardno();
+		}
+
+	}
+
+	private String getpancardno() {
+		System.out.println("enter your pancard no");
+		String panno = s.next();
+		if (panno.length() == 10 && panno.startsWith("ABCDE")) {
+			System.out.println("valid panno");
+			return panno;
+		} else {
+			System.out.println("invalid pancard no");
+			return getpancardno();
+		}
+
+	}
+	private long getmobileno() {
+		System.out.println("enter your mobileno");
+		Scanner sc=new Scanner(System.in);
+		long cn=0;
+		try {
+		cn=sc.nextLong();	
+		} catch (InputMismatchException e) {
+			
+			System.out.println("invalid input please try with integer no:");
+		sc.next();
+		return getmobileno();
+		}
+	//long cn=s.nextLong();
+	String str=String.valueOf(cn);
+	if(str.length()==10) {
+
+		System.out.println("valid contact no");
+		return cn;
+		
+		
+	}else {
+		System.out.println("invalid contact no");
+		return getmobileno();
+	}
+	
+	}
+
+	@Override
+	public void registerAccontdetails() {
+		// System.out.println("enter your Accountno");
+		// int accno=s.nextInt();
+		ac.setAccountno(getAccountnumber());
+		// System.out.println("enter your name");
+		// String name=s.next();
+		ac.setName(getname());
+		// System.out.println("enter your Adharcard no");
+		// String adharno=s.next();
+		ac.setAdharcardno(getadharcardno());
+		// System.out.println("enter your pancard no");
+		//String panno = s.next();
+		ac.setPanno(getpancardno());
+		//System.out.println("enter your contact no");
+		//long contactno = s.nextLong();
+		ac.setContactno(getmobileno());
+
+		System.out.println("enter your  account balance ");
+		double accountbalance = s.nextDouble();
+		ac.setAccountbalance(accountbalance);
+		System.out.println("*******Account registration Success*******");
+	}
+
+	@Override
+	public void showAccountdetails() {
+		System.out.println("enter your Acccount no");
+		int enteredAccountno = enteredAccountno();
+		if (ac.getAccountno() ==enteredAccountno ) {
+ 
+			System.out.println(ac);
+		} else {
+			System.out.println("invalid account no pls try again");
+
+		}
+
+	}
+	private int enteredAccountno() {
+		System.out.println("enter your Accounno");
+		int enteredAccountno=0;
+		try {
+			enteredAccountno=s.nextInt();
+			
+		} catch (InputMismatchException e) {
+			System.out.println("invalid input please try with digit");
+			s.next();
+			return enteredAccountno();
+			
+		
+		}
+		return enteredAccountno;
+	}
+
+	@Override
+	public void showAccountbalance() {
+		System.out.println("enter your accouantno");
+int enteredAccountno=s.nextInt();	
+
+		if (ac.getAccountno() == enteredAccountno) {
+			System.out.println("currentAccountbalanceis" + ac.getAccounbalance());
+		} else {
+			System.out.println("invalid account no");
+		}
+
+	}
+
+	@Override
+	public void withdrawmoney() {
+		System.out.println("enter account no");
+		int enteredAccountno=s.nextInt();
+		if (enteredAccountno==ac.getAccountno()) {
+		
+		System.out.println("enter your amount you want to withdraw");
+		double withdrawamount = s.nextDouble();
+		double currentbalance = s.nextDouble();
+		double updatebalance = currentbalance - withdrawamount;
+		ac.setAccountbalance(updatebalance);
+		System.out.println("your current balance is:"+updatebalance);
+		
+	}else {
+		System.out.println("invalid account no");
+	System.out.println("amount with draw sucess");
+	}
+	}
+
+	@Override
+	public void depositmoney() {
+		System.out.println("how much amount you want to deposit");
+
+		double newamount = s.nextDouble();
+		double newbalance = ac.getAccounbalance()+ newamount;
+		ac.setAccountbalance(newbalance);
+	}
+
+	@Override
+	public void updateaccountdetails() {
+		System.out.println("Please Enter your account no");
+		
+		int ano=s.nextInt();
+		if(ano==ac.getAccountno()) {
+			System.out.println("valid account no");
+			
+	//	}else {
+		//	System.out.println("invalid account no");
+		
+	
+		boolean flag=true;
+		while (flag) {
+		
+		System.out.println("enter your choice you want to update:");
+		System.out.println("1:name ");
+		System.out.println("2:mobile no");
+		System.out.println("3:exit");
+		int ch=s.nextInt();
+
+		switch (ch) {
+		case 1:
+			updatename();
+			
+			System.out.println("your update name is:"+ac.getName());
+			
+			break;
+		case 2:
+			updatemobileno();
+			System.out.println("your update mobile no"+ac.getContactno());
+			break;
+		case 3:
+			flag =false;
+			default :
+				System.out.println("wrong choice");
+				break;
+		}
+		
+		}
+		
+	}else {
+		System.out.println("invalid account no");
+	}
+			
+			
+}	
+		
+
+	
+
+	
+private  void updatename() {
+
+	System.out.println("please enter new name");
+	String Updatename=s.next();
+	char c = Updatename.charAt(0);
+	if (  Updatename.length() == 10 && Updatename.startsWith("s")) {
+		System.out.println("valid name");
+		ac.setName(Updatename);
+	
+		
+	}else {
+		System.out.println("invalid name");
+		
+	
+		
+
+}
+}
+
+
+		private void updatemobileno() {
+		
+			System.out.println("enter your new mobileno");
+		long cn=s.nextLong();
+		String str=String.valueOf(cn);
+		if(str.length()==10) {
+			System.out.println("valid contact no");
+			ac.setContactno(cn);;
+
+}else {
+	System.out.println("invalid mobile no");
+}
+		}
+}
+				
+		
