@@ -55,7 +55,7 @@ public class Admin {
 		}
 	} 
 		s.close();
-		System.out.println("-------------thank you visit again---------");
+		System.out.println("-------------thanks for creating Acoount visit  again---------");
 	
 	}
 		
